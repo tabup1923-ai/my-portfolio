@@ -91,7 +91,6 @@ table {
   border: none;
   border-radius: 4px;
   cursor: pointer;
-  /* &--small は .c-btn--small にコンパイルされる */
 }
 .c-btn--small {
   padding: 10px 32px;
@@ -110,7 +109,6 @@ table {
   align-items: center;
   justify-content: flex-end;
   padding: 20px 80px;
-  /* &__menu は .p-header__menu にコンパイルされる */
 }
 .p-header__menu {
   display: flex;
@@ -125,7 +123,6 @@ table {
   padding: 10px;
   display: inline-block;
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
-  /* ネストした &:hover は .p-header__link:hover になる */
 }
 .p-header__link:hover {
   color: #dfbc99;
@@ -134,7 +131,6 @@ table {
 .p-kv {
   width: 100%;
   min-height: 100vh;
-  /* url() はコンパイル後の style.css（styleフォルダ）から見たパスで書く */
   background-image: url("../image/niku.jpg");
   background-size: cover;
   background-position: center;
@@ -165,9 +161,6 @@ table {
   font-style: italic;
   color: #ffffff;
   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
-}
-.p-kv {
-  /* .c-btn と併記して、KV での大きさ・配置だけを上書きする */
 }
 .p-kv__btn {
   font-size: 24px;

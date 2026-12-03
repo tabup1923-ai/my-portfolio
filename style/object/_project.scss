@@ -12,7 +12,7 @@
     justify-content: flex-end;
     padding: 20px 80px;
 
-    /* &__menu は .p-header__menu にコンパイルされる */
+    // &__menu は .p-header__menu にコンパイルされる
     &__menu {
         display: flex;
         gap: 20px;
@@ -29,7 +29,7 @@
         display: inline-block;
         text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
 
-        /* ネストした &:hover は .p-header__link:hover になる */
+        // ネストした &:hover は .p-header__link:hover になる
         &:hover {
             color: #dfbc99;
         }
@@ -40,7 +40,7 @@
 .p-kv {
     width: 100%;
     min-height: 100vh;
-    /* url() はコンパイル後の style.css（styleフォルダ）から見たパスで書く */
+    // url() はコンパイル後の style.css（styleフォルダ）から見たパスで書く
     background-image: url("../image/niku.jpg");
     background-size: cover;
     background-position: center;
@@ -75,7 +75,7 @@
         text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
     }
 
-    /* .c-btn と併記して、KV での大きさ・配置だけを上書きする */
+    // .c-btn と併記して、KV での大きさ・配置だけを上書きする
     &__btn {
         font-size: 24px;
         padding: 20px 30px;
