@@ -5,20 +5,80 @@
 例: .p-top-area, .p-top-area__title, .p-about-section, .p-about-section__heading, .p-contact-form
 */
 
-// 実用例
-.p-top {
 
-    .p-title {
-        // 適宜スタイル
+.p-header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 20px 80px;
 
-        &__image {
-            // 適宜スタイル
+    /* &__menu は .p-header__menu にコンパイルされる */
+    &__menu {
+        display: flex;
+        gap: 20px;
+    }
 
+    &__menu-item {
+        display: inline-block;
+    }
+
+    &__link {
+        color: #ffffff;
+        font-weight: bold;
+        padding: 10px;
+        display: inline-block;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+
+        /* ネストした &:hover は .p-header__link:hover になる */
+        &:hover {
+            color: #dfbc99;
         }
+    }
+}
 
-        &__text {
-            // 適宜スタイル
 
-        }
+.p-kv {
+    width: 100%;
+    min-height: 100vh;
+    /* url() はコンパイル後の style.css（styleフォルダ）から見たパスで書く */
+    background-image: url("../image/niku.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 80px 0;
+    color: #ffffff;
+    gap: 20px;
+    position: relative;
+
+    &__logo {
+        width: 120px;
+        height: auto;
+    }
+
+    &__subtitle {
+        font-size: 16px;
+        font-weight: bold;
+        color: #dfbc99;
+        letter-spacing: 0.05em;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+    }
+
+    &__title {
+        font-size: 74px;
+        line-height: 1.2;
+        font-family: "Playfair Display", "Times New Roman", "Yu Mincho", serif;
+        font-style: italic;
+        color: #ffffff;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+    }
+
+    /* .c-btn と併記して、KV での大きさ・配置だけを上書きする */
+    &__btn {
+        font-size: 24px;
+        padding: 20px 30px;
+        align-self: flex-start;
     }
 }

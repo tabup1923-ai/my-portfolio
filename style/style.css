@@ -56,18 +56,125 @@ table {
 命名: クラス名頭に「l-」を付ける。 
 例: .l-header, .l-footer, .l-main, .l-sidebar
 */
+.l-main {
+  width: 100%;
+}
+
+.l-header {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+}
+
 /* 
 【Component】
 役割: 再利用可能な最小単位の部品（ボタン、カード、フォーム部品など）。FLOCSSとBEMを組み合わせる際に、最もBEM命名規則が活用される層です。
 命名: クラス名頭に「c-」を付ける。 
 例: .c-button, .c-button__icon, .c-card, .c-card__title
 */
+.c-section-title {
+  color: #111111;
+  font-size: 64px;
+  margin-bottom: 40px;
+  text-align: center;
+  font-family: "Playfair Display", "Times New Roman", "Yu Mincho", serif;
+  font-style: italic;
+}
+
+.c-btn {
+  display: inline-block;
+  background-color: #933C24;
+  color: #ffffff;
+  font-weight: bold;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  /* &--small は .c-btn--small にコンパイルされる */
+}
+.c-btn--small {
+  padding: 10px 32px;
+  font-size: 16px;
+  border-radius: 6px;
+}
+
 /* 
 【Project】
 役割: 基本こればっか使います。特定のページやセクションに固有の単位を意味します、
 命名: クラス名頭に「p-」を付ける。 
 例: .p-top-area, .p-top-area__title, .p-about-section, .p-about-section__heading, .p-contact-form
 */
+.p-header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 20px 80px;
+  /* &__menu は .p-header__menu にコンパイルされる */
+}
+.p-header__menu {
+  display: flex;
+  gap: 20px;
+}
+.p-header__menu-item {
+  display: inline-block;
+}
+.p-header__link {
+  color: #ffffff;
+  font-weight: bold;
+  padding: 10px;
+  display: inline-block;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+  /* ネストした &:hover は .p-header__link:hover になる */
+}
+.p-header__link:hover {
+  color: #dfbc99;
+}
+
+.p-kv {
+  width: 100%;
+  min-height: 100vh;
+  /* url() はコンパイル後の style.css（styleフォルダ）から見たパスで書く */
+  background-image: url("../image/niku.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 80px 0;
+  color: #ffffff;
+  gap: 20px;
+  position: relative;
+}
+.p-kv__logo {
+  width: 120px;
+  height: auto;
+}
+.p-kv__subtitle {
+  font-size: 16px;
+  font-weight: bold;
+  color: #dfbc99;
+  letter-spacing: 0.05em;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+.p-kv__title {
+  font-size: 74px;
+  line-height: 1.2;
+  font-family: "Playfair Display", "Times New Roman", "Yu Mincho", serif;
+  font-style: italic;
+  color: #ffffff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+.p-kv {
+  /* .c-btn と併記して、KV での大きさ・配置だけを上書きする */
+}
+.p-kv__btn {
+  font-size: 24px;
+  padding: 20px 30px;
+  align-self: flex-start;
+}
+
 /* 
 【Utility】
 役割: 単一の役割を持つ汎用性の高いスタイルを定義して、HTML側で使い回します。
@@ -156,675 +263,560 @@ table {
 .u-d-inline-block {
   display: inline-block;
 }
-/*# sourceMappingURL=style.css.map */
-/*# ここからスタート*/
-/* =================================
-   Layout / Component (共通パーツ)
-   ================================= */
-.l-main {
-    width: 100%;
-}
 
-.c-section-title {
-    color: #111111;
-    font-size: 64px;
-    margin-bottom: 40px;
-    text-align: center;
-    font-family: "Playfair Display", "Times New Roman", "Yu Mincho", serif;
-    font-style: italic;
-}
-
-.c-btn {
-    display: inline-block;
-    background-color: #933C24;
-    color: #ffffff;
-    font-weight: bold;
-    text-decoration: none;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-}
-
-.c-btn--small {
-    padding: 10px 32px;
-    font-size: 16px;
-    border-radius: 6px;
-}
-
-
-/* =================================
-   1. Header & KV
-   ================================= */
-.l-header.p-header {
-    display: flex;
-    width: 100%;
-    align-items: center;
-    justify-content: flex-end;
-    padding: 20px 80px;
-    box-sizing: border-box;
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 1000;
-}
-
-.p-header__menu {
-    display: flex;
-    gap: 20px;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-
-.p-header__menu-item {
-    display: inline-block;
-}
-
-.p-header__link {
-    color: #ffffff;
-    text-decoration: none;
-    font-weight: bold;
-    padding: 10px;
-    display: inline-block;
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
-}
-
-.p-header__link:hover {
-    color: #dfbc99;
-}
-
-.p-kv {
-    width: 100%;
-    min-height: 100vh;
-    background-image: url("../image/niku.jpg");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 80px 80px 0;
-    box-sizing: border-box;
-    color: #ffffff;
-    gap: 20px;
-    position: relative;
-}
-
-.p-kv__logo {
-    width: 120px;
-    height: auto;
-}
-
-.p-kv__subtitle {
-    font-size: 16px;
-    font-weight: bold;
-    color: #dfbc99;
-    letter-spacing: 0.05em;
-    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
-    margin: 0;
-}
-
-.p-kv__title {
-    font-size: 74px;
-    line-height: 1.2;
-    font-family: "Playfair Display", "Times New Roman", "Yu Mincho", serif;
-    font-style: italic;
-    color: #ffffff;
-    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
-    margin: 0;
-}
-
-.p-kv__btn {
-    font-size: 24px;
-    padding: 20px 30px;
-    align-self: flex-start;
-}
-
-
+/* 
+【Legacy / 移行途中の一時ファイル】
+役割: style.css に直書きされていたCSSのうち、まだ各レイヤーへ振り分けていない分の退避先です。
+      このファイルから 1セクションずつ _layout / _component / _project へ移していき、
+      空になったら、このファイルと style.scss の @use "legacy" を削除してください。
+注意: ここに新しいスタイルを追記しないこと。あくまで移行前の置き場です。
+*/
 /* =================================
    2. Top Products
    ================================= */
 .p-products {
-    padding: 60px 40px;
+  padding: 60px 40px;
 }
 
 .p-products__grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
-    max-width: 1200px;
-    margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .c-product-card {
-    background-color: #121212;
-    padding: 30px;
-    border-radius: 12px;
-    color: #ffffff;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    box-sizing: border-box;
+  background-color: #121212;
+  padding: 30px;
+  border-radius: 12px;
+  color: #ffffff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .c-product-card__img {
-    width: 100%;
-    height: 220px;
-    object-fit: contain;
-    margin-bottom: 20px;
+  width: 100%;
+  height: 220px;
+  -o-object-fit: contain;
+     object-fit: contain;
+  margin-bottom: 20px;
 }
 
 .c-product-card__header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
 }
 
 .c-product-card__price {
-    font-size: 32px;
-    font-weight: bold;
-    margin: 0;
+  font-size: 32px;
+  font-weight: bold;
+  margin: 0;
 }
 
 .c-product-card__info-btn {
-    background: transparent;
-    color: #ffffff;
-    border: 1px solid #ffffff;
-    border-radius: 50%;
-    width: 28px;
-    height: 28px;
-    cursor: pointer;
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
 }
 
 .c-product-card__title {
-    font-size: 20px;
-    line-height: 1.3;
-    margin: 0 0 25px 0;
+  font-size: 20px;
+  line-height: 1.3;
+  margin: 0 0 25px 0;
 }
 
 .c-product-card__add-btn {
-    align-self: flex-end;
-    margin-top: auto;
+  align-self: flex-end;
+  margin-top: auto;
 }
-
 
 /* =================================
    3. Promo Banner (20% Off)
    ================================= */
 .p-promo-banner {
-    width: 100%;
-    max-width: 1200px;
-    margin: 40px auto;
-    padding: 0 20px;
-    box-sizing: border-box;
+  width: 100%;
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+  box-sizing: border-box;
 }
 
 .p-promo-banner__card {
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-template-rows: 1fr;
-    border-radius: 12px;
-    overflow: hidden;
-    position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
 }
 
 .p-promo-banner__img {
-    grid-column: 1 / 2;
-    grid-row: 1 / 2;
-    width: 100%;
-    height: 450px;
-    object-fit: cover;
-    display: block;
-    z-index: 0;
+  grid-column: 1/2;
+  grid-row: 1/2;
+  width: 100%;
+  height: 450px;
+  -o-object-fit: cover;
+     object-fit: cover;
+  display: block;
+  z-index: 0;
 }
 
 .p-promo-banner__card::after {
-    content: "";
-    grid-column: 1 / 2;
-    grid-row: 1 / 2;
-    background-color: rgba(0, 0, 0, 0.35);
-    z-index: 1;
+  content: "";
+  grid-column: 1/2;
+  grid-row: 1/2;
+  background-color: rgba(0, 0, 0, 0.35);
+  z-index: 1;
 }
 
 .p-promo-banner__text {
-    grid-column: 1 / 2;
-    grid-row: 1 / 2;
-    z-index: 2;
-    align-self: center;
-    justify-self: center;
-    text-align: center;
-    max-width: 600px;
-    padding: 0 20px;
+  grid-column: 1/2;
+  grid-row: 1/2;
+  z-index: 2;
+  align-self: center;
+  justify-self: center;
+  text-align: center;
+  max-width: 600px;
+  padding: 0 20px;
 }
 
 .p-promo-banner__heading {
-    font-size: 48px;
-    font-family: "Playfair Display", "Times New Roman", "Yu Mincho", serif;
-    font-style: italic;
-    color: #933C24;
-    line-height: 1.2;
-    margin: 0 0 20px;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  font-size: 48px;
+  font-family: "Playfair Display", "Times New Roman", "Yu Mincho", serif;
+  font-style: italic;
+  color: #933C24;
+  line-height: 1.2;
+  margin: 0 0 20px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
 }
 
 .p-promo-banner__heading-sub {
-    display: block;
+  display: block;
 }
 
 .p-promo-banner__desc {
-    font-size: 24px;
-    color: #e0e0e0;
-    line-height: 1.6;
-    margin: 0 0 25px;
+  font-size: 24px;
+  color: #e0e0e0;
+  line-height: 1.6;
+  margin: 0 0 25px;
 }
 
 .p-promo-banner__btn {
-    padding: 12px 28px;
-    font-size: 24px;
+  padding: 12px 28px;
+  font-size: 24px;
 }
-
 
 /* =================================
    4. Explore More
    ================================= */
 .p-explore {
-    padding: 40px 20px;
-    max-width: 1200px;
-    margin: 0 auto;
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .p-explore__title {
-    margin-top: 90px;
-    margin-bottom: 20px;
+  margin-top: 90px;
+  margin-bottom: 20px;
 }
 
 .p-explore__menu {
-    display: flex;
-    justify-content: center;
-    gap: 30px;
-    list-style: none;
-    padding: 0 0 15px;
-    margin: 0 auto 40px;
-    border-bottom: 1px solid #eaeaea;
-    max-width: 600px;
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  list-style: none;
+  padding: 0 0 15px;
+  margin: 0 auto 40px;
+  border-bottom: 1px solid #eaeaea;
+  max-width: 600px;
 }
 
 .p-explore__link {
-    text-decoration: none;
-    color: #333333;
-    font-size: 16px;
-    position: relative;
-    padding-bottom: 10px;
-    display: inline-block;
+  text-decoration: none;
+  color: #333333;
+  font-size: 16px;
+  position: relative;
+  padding-bottom: 10px;
+  display: inline-block;
 }
 
 .p-explore__link.is-active {
-    color: #933C24;
-    font-weight: bold;
+  color: #933C24;
+  font-weight: bold;
 }
 
 .p-explore__link.is-active::after {
-    content: "";
-    position: absolute;
-    bottom: -1px;
-    left: 0;
-    width: 100%;
-    height: 3px;
-    background-color: #933C24;
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background-color: #933C24;
 }
 
 .p-explore__grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
-    max-width: 1200px;
-    margin: 0 auto 80px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto 80px;
 }
 
 .p-explore-card {
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    box-sizing: border-box;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .p-explore__img {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-    border-radius: 8px;
+  width: 100%;
+  height: 220px;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border-radius: 8px;
 }
-
 
 /* =================================
    5. About Banner
    ================================= */
 .p-about-banner {
-    width: 100%;
-    max-width: 1200px;
-    margin: 130px auto 40px;
-    padding: 0 20px;
-    box-sizing: border-box;
+  width: 100%;
+  max-width: 1200px;
+  margin: 130px auto 40px;
+  padding: 0 20px;
+  box-sizing: border-box;
 }
 
 .p-about-banner__card {
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-template-rows: 1fr;
-    border-radius: 12px;
-    overflow: hidden;
-    position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
 }
 
 .p-about-banner__img {
-    grid-column: 1 / 2;
-    grid-row: 1 / 2;
-    width: 100%;
-    height: 450px;
-    object-fit: cover;
-    display: block;
-    z-index: 0;
+  grid-column: 1/2;
+  grid-row: 1/2;
+  width: 100%;
+  height: 450px;
+  -o-object-fit: cover;
+     object-fit: cover;
+  display: block;
+  z-index: 0;
 }
 
 .p-about-banner__card::after {
-    content: "";
-    grid-column: 1 / 2;
-    grid-row: 1 / 2;
-    background-color: rgba(255, 255, 255, 0.25);
-    z-index: 1;
+  content: "";
+  grid-column: 1/2;
+  grid-row: 1/2;
+  background-color: rgba(255, 255, 255, 0.25);
+  z-index: 1;
 }
 
 .p-about-banner__text {
-    grid-column: 1 / 2;
-    grid-row: 1 / 2;
-    z-index: 2;
-    align-self: center;
-    justify-self: center;
-    text-align: center;
-    max-width: 600px;
-    padding: 0 20px;
+  grid-column: 1/2;
+  grid-row: 1/2;
+  z-index: 2;
+  align-self: center;
+  justify-self: center;
+  text-align: center;
+  max-width: 600px;
+  padding: 0 20px;
 }
 
 .p-about-banner__heading {
-    font-size: 48px;
-    font-family: "Playfair Display", "Times New Roman", "Yu Mincho", serif;
-    font-style: italic;
-    color: #4a2c1d;
-    line-height: 1.2;
-    margin: 0 0 20px;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  font-size: 48px;
+  font-family: "Playfair Display", "Times New Roman", "Yu Mincho", serif;
+  font-style: italic;
+  color: #4a2c1d;
+  line-height: 1.2;
+  margin: 0 0 20px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
 }
 
 .p-about-banner__desc {
-    font-size: 24px;
-    color: #2b2b2b;
-    line-height: 1.6;
-    margin: 0 0 25px;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  font-size: 24px;
+  color: #2b2b2b;
+  line-height: 1.6;
+  margin: 0 0 25px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
 }
 
 .p-about-banner__btn {
-    padding: 12px 28px;
-    font-size: 24px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  padding: 12px 28px;
+  font-size: 24px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
-
 
 /* =================================
    6. Featured Treats
    ================================= */
 .p-treats {
-    padding: 60px 40px;
-    max-width: 1200px;
-    margin: 0 auto;
+  padding: 60px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .p-treats__grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
-    max-width: 1200px;
-    margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .c-treat-card {
-    background-color: #ffffff;
-    padding: 20px;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    box-sizing: border-box;
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .c-treat-card__img {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-    border-radius: 8px;
-    margin-bottom: 15px;
+  width: 100%;
+  height: 220px;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 15px;
 }
 
 .c-treat-card__name {
-    font-size: 20px;
-    font-weight: bold;
-    color: #333333;
-    margin: 0 0 10px;
+  font-size: 20px;
+  font-weight: bold;
+  color: #333333;
+  margin: 0 0 10px;
 }
 
 .c-treat-card__info {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .c-treat-card__price {
-    font-size: 20px;
-    font-weight: bold;
-    color: #333333;
-    margin: 0;
+  font-size: 20px;
+  font-weight: bold;
+  color: #333333;
+  margin: 0;
 }
-
 
 /* =================================
    7. Footer
    ================================= */
 .l-footer.p-footer {
-    background-size: cover;
-    background-position: center;
-    background-color: #121212;
-    color: #ffffff;
-    padding: 60px 20px 30px;
-    position: relative;
+  background-size: cover;
+  background-position: center;
+  background-color: #121212;
+  color: #ffffff;
+  padding: 60px 20px 30px;
+  position: relative;
 }
 
 .p-footer::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-color: rgba(0, 0, 0, 0.85);
-    z-index: 1;
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.85);
+  z-index: 1;
 }
 
 .p-footer__container {
-    max-width: 1200px;
-    margin: 0 auto;
-    position: relative;
-    z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
 }
 
 .p-footer__top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
 }
 
 .p-footer__brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .p-footer__logo {
-    width: 45px;
-    height: auto;
+  width: 45px;
+  height: auto;
 }
 
 .p-footer__brand-name {
-    font-family: "Playfair Display", serif;
-    font-size: 22px;
-    color: #dfbc99;
-    font-weight: bold;
-    margin: 0;
+  font-family: "Playfair Display", serif;
+  font-size: 22px;
+  color: #dfbc99;
+  font-weight: bold;
+  margin: 0;
 }
 
 .p-footer__social {
-    display: flex;
-    align-items: center;
-    gap: 15px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
 }
 
 .p-footer__social-label {
-    font-size: 14px;
-    color: #dfbc99;
-    margin: 0;
+  font-size: 14px;
+  color: #dfbc99;
+  margin: 0;
 }
 
 .p-footer__social-icons {
-    display: flex;
-    gap: 10px;
-    align-items: center;
+  display: flex;
+  gap: 10px;
+  align-items: center;
 }
 
 .p-footer__social-link {
-    display: inline-flex;
-    align-items: center;
+  display: inline-flex;
+  align-items: center;
 }
 
 .p-footer__icon {
-    width: 24px;
-    height: 24px;
-    object-fit: contain;
+  width: 24px;
+  height: 24px;
+  -o-object-fit: contain;
+     object-fit: contain;
 }
 
 .p-footer__line {
-    border: none;
-    border-top: 1px solid rgba(223, 188, 153, 0.3);
-    margin: 0 0 40px;
+  border: none;
+  border-top: 1px solid rgba(223, 188, 153, 0.3);
+  margin: 0 0 40px;
 }
 
 .p-footer__columns {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 40px;
-    margin-bottom: 50px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  margin-bottom: 50px;
 }
 
 .p-footer__col-title {
-    font-size: 20px;
-    font-family: "Playfair Display", serif;
-    color: #dfbc99;
-    margin: 0 0 20px;
+  font-size: 20px;
+  font-family: "Playfair Display", serif;
+  color: #dfbc99;
+  margin: 0 0 20px;
 }
 
 .p-footer__text {
-    font-size: 14px;
-    color: #cccccc;
-    line-height: 1.7;
-    margin: 0 0 8px;
+  font-size: 14px;
+  color: #cccccc;
+  line-height: 1.7;
+  margin: 0 0 8px;
 }
 
 .p-footer__menu {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
 .p-footer__menu-item {
-    margin-bottom: 10px;
+  margin-bottom: 10px;
 }
 
 .p-footer__menu-link {
-    text-decoration: none;
-    color: #cccccc;
-    font-size: 14px;
+  text-decoration: none;
+  color: #cccccc;
+  font-size: 14px;
 }
 
 .p-footer__menu-link:hover {
-    color: #ffffff;
-    text-decoration: underline;
+  color: #ffffff;
+  text-decoration: underline;
 }
 
 .p-footer__news-item {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    margin-bottom: 15px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 15px;
 }
 
 .c-footer__news-img {
-    width: 60px;
-    height: 50px;
-    object-fit: cover;
-    border-radius: 4px;
+  width: 60px;
+  height: 50px;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border-radius: 4px;
 }
 
 .c-footer__news-date {
-    font-size: 11px;
-    color: #dfbc99;
-    margin: 0 0 3px;
+  font-size: 11px;
+  color: #dfbc99;
+  margin: 0 0 3px;
 }
 
 .c-footer__news-title {
-    font-size: 13px;
-    color: #ffffff;
-    margin: 0;
+  font-size: 13px;
+  color: #ffffff;
+  margin: 0;
 }
 
 /* 2つ目のニュースカード（.c-news-card）にも対応 */
 .p-news-card {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    margin-bottom: 15px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 15px;
 }
 
 .c-news-card__img:first-child:not([src]) {
-    display: none;
+  display: none;
 }
 
 .c-news-card__body {
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
 }
 
 .c-news-card__date {
-    font-size: 11px;
-    color: #dfbc99;
-    margin: 0 0 3px;
+  font-size: 11px;
+  color: #dfbc99;
+  margin: 0 0 3px;
 }
 
 .c-news-card__title {
-    font-size: 13px;
-    color: #ffffff;
-    margin: 0;
+  font-size: 13px;
+  color: #ffffff;
+  margin: 0;
 }
 
 .p-footer__bottom {
-    text-align: center;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    padding-top: 20px;
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 20px;
 }
 
 .p-footer__copyright {
-    font-size: 12px;
-    color: #888888;
-    margin: 0;
-}
+  font-size: 12px;
+  color: #888888;
+  margin: 0;
+}/*# sourceMappingURL=style.css.map */

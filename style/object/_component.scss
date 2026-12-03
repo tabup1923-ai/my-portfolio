@@ -5,10 +5,29 @@
 例: .c-button, .c-button__icon, .c-card, .c-card__title
 */
 
-// 実用例
-.c-button {
 
-    &__icon {
-        
+.c-section-title {
+    color: #111111;
+    font-size: 64px;
+    margin-bottom: 40px;
+    text-align: center;
+    font-family: "Playfair Display", "Times New Roman", "Yu Mincho", serif;
+    font-style: italic;
+}
+
+.c-btn {
+    display: inline-block;
+    background-color: #933C24;
+    color: #ffffff;
+    font-weight: bold;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+
+    /* &--small は .c-btn--small にコンパイルされる */
+    &--small {
+        padding: 10px 32px;
+        font-size: 16px;
+        border-radius: 6px;
     }
 }

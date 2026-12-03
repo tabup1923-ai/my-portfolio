@@ -5,3 +5,15 @@
 例: .l-header, .l-footer, .l-main, .l-sidebar
 */
 
+
+.l-main {
+    width: 100%;
+}
+
+.l-header {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
