@@ -399,7 +399,7 @@ table {
     padding: 0 20px;
 }
 
-.promo-banner__heading {
+.p-promo-banner__heading {
     font-size: 48px;
     font-family: "Playfair Display", "Times New Roman", "Yu Mincho", serif;
     font-style: italic;
@@ -409,7 +409,7 @@ table {
     text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
 }
 
-.promo-banner__heading-sub {
+.p-promo-banner__heading-sub {
     display: block;
 }
 
@@ -769,27 +769,27 @@ table {
     margin-bottom: 15px;
 }
 
-.p-footer__news-img {
+.c-footer__news-img {
     width: 60px;
     height: 50px;
     object-fit: cover;
     border-radius: 4px;
 }
 
-.p-footer__news-date {
+.c-footer__news-date {
     font-size: 11px;
     color: #dfbc99;
     margin: 0 0 3px;
 }
 
-.p-footer__news-title {
+.c-footer__news-title {
     font-size: 13px;
     color: #ffffff;
     margin: 0;
 }
 
 /* 2つ目のニュースカード（.c-news-card）にも対応 */
-.c-news-card {
+.p-news-card {
     display: flex;
     gap: 12px;
     align-items: center;
