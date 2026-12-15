@@ -74,5 +74,14 @@
     align-self: flex-end;
     margin-top: auto;
 }
+.c-product-card {
+    opacity: 0.5;
+    transform: translateY(30px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
-
+.c-product-card.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+}
