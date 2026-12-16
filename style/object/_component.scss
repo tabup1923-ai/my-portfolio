@@ -40,10 +40,10 @@
     display: flex;
     flex-direction: column;
     width: 100%;
-    opacity: 0.5;
+    //opacity: 0.5;
     transform: translateY(30px);
     transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+                transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
 
     &__img{
         width: 100%;
