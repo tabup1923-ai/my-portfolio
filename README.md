@@ -1,5 +1,15 @@
 # BEM & FLOCSS
 
+## スタイルの更新
+
+スタイルの元ファイルは `style/style.scss` です。変更後は次のコマンドでCSSを生成します。
+
+```sh
+npx sass style/style.scss style/style.css --no-source-map
+```
+
+ブラウザはSCSSを直接読めないため、`index.html` は生成した `style/style.css` を読み込みます。
+
 Web制作において、多人数での開発や長期的なメンテナンスをスムーズにするための「命名規則（BEM）」と「ファイル構成（FLOCSS）」のガイドラインです。
 
 ---

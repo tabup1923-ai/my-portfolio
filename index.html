@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- style/style.scss から生成したCSSを読み込む -->
     <link rel="stylesheet" href="style/style.css">
     <title>My Portfolio</title>
     <script src="js/script.js" defer></script>
@@ -139,12 +140,12 @@
         </nav>
 
         <div class="p-explore__grid">
-            <div class="p-explore-card"><img src="image/1058.png" alt="犬" class="p-explore__img"></div>
-            <div class="p-explore-card"><img src="image/1212.png" alt="絵描き" class="p-explore__img"></div>
-            <div class="p-explore-card"><img src="image/9406_paint.png" alt="読書" class="p-explore__img"></div>
-            <div class="p-explore-card"><img src="image/17597.png" alt="分析" class="p-explore__img"></div>
-            <div class="p-explore-card"><img src="image/alghozy-Zy2Df1hdguo-unsplash.jpg" alt="のんびり" class="p-explore__img"></div>
-            <div class="p-explore-card"><img src="image/alvaro-montoro-ZK0y1lw71T4-unsplash.jpg" alt="パンダ" class="p-explore__img"></div>
+            <div class="p-explore-card"><img src="image/1058.png" alt="犬" class="p-explore-card__img"></div>
+            <div class="p-explore-card"><img src="image/1212.png" alt="絵描き" class="p-explore-card__img"></div>
+            <div class="p-explore-card"><img src="image/9406_paint.png" alt="読書" class="p-explore-card__img"></div>
+            <div class="p-explore-card"><img src="image/17597.png" alt="分析" class="p-explore-card__img"></div>
+            <div class="p-explore-card"><img src="image/alghozy-Zy2Df1hdguo-unsplash.jpg" alt="のんびり" class="p-explore-card__img"></div>
+            <div class="p-explore-card"><img src="image/alvaro-montoro-ZK0y1lw71T4-unsplash.jpg" alt="パンダ" class="p-explore-card__img"></div>
         </div>
     </section>
 
@@ -239,18 +240,18 @@
 
             <div class="p-footer__col">
                 <h3 class="p-footer__col-title">Recent News</h3>
-                <div class="p-footer__news-item">
-                    <img src="image/Rectangle157.png" alt="news1" class="c-footer__news-img">
-                    <div class="c-footer__news-info">
-                        <p class="c-footer__news-date">June 14, 2024</p>
-                        <p class="c-footer__news-title">Puff pastry bliss.</p>
-                    </div>
-                </div>
-                <div class="p-news-card">
-                    <img src="image/Rectangle158.png" alt="news2" class="c-footer__news-img">
+                <div class="c-news-card p-footer__news-item">
+                    <img src="image/Rectangle157.png" alt="news1" class="c-news-card__img">
                     <div class="c-news-card__body">
                         <p class="c-news-card__date">June 14, 2024</p>
-                        <p class="c-footer__news-title">Puff pastry bliss.</p>
+                        <p class="c-news-card__title">Puff pastry bliss.</p>
+                    </div>
+                </div>
+                <div class="c-news-card p-footer__news-item">
+                    <img src="image/Rectangle158.png" alt="news2" class="c-news-card__img">
+                    <div class="c-news-card__body">
+                        <p class="c-news-card__date">June 14, 2024</p>
+                        <p class="c-news-card__title">Puff pastry bliss.</p>
                     </div>
                 </div>
             </div>
